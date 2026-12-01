@@ -88,6 +88,89 @@ header{background:#f6f5f0df;border-color:#20360e20}
 dialog{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .4s ease,transform .5s var(--ease-expo)}dialog[open]{opacity:1;transform:none}dialog::backdrop{background:#0f1011d9;backdrop-filter:blur(8px)}.viewerInfo{background:var(--rust)}.viewerNav:hover{background:var(--honey);color:var(--ink)}
 @media(max-width:600px){.curtainTop,.curtainCounter{font-size:8px}.curtainCounter #curtainCount{font-size:48px}#custom-cursor{display:none}.curtain-media{clip-path:inset(6% 2% round 22px)}.curtain-media.is-revealed{clip-path:inset(0 round 18px)}}
 @media(prefers-reduced-motion:reduce){#pageCurtain{display:none}#scrollProgress{transform:scaleX(0)!important}.line-inner{transform:none;opacity:1}.reveal-ready .reveal{opacity:1;transform:none;filter:none}.curtain-media{clip-path:none}.tickerTrack{animation:none!important}}
+
+/* Uploaded reference layout pass: floating nav, manifesto, cinematic feature,
+   split benefits, and editorial collection sequence. */
+body{padding-top:0}
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;border:0;box-shadow:none;padding:16px 16px 0;backdrop-filter:none}
+header nav{height:auto;min-height:56px;width:min(1440px,100%);padding:7px 9px 7px 14px;border:1px solid #20360e20;border-radius:999px;background:#f6f5f0df;backdrop-filter:blur(18px);box-shadow:0 8px 30px #0f10110f}
+header .brandMark{background:var(--rust);color:var(--honey);border:0}
+header .navlinks{gap:4px}
+header .navlinks a{padding:10px 15px;border-radius:999px}
+header .navlinks a:hover{background:var(--sage)}
+header nav>.pill{padding:11px 19px}
+main{display:flex;flex-direction:column}
+main>.hero{order:1;padding-top:120px;min-height:min(850px,100svh)}
+main>.ticker{order:2}
+main>#story{order:3;text-align:left;padding:clamp(100px,13vw,190px) 0}
+main>#story .wrap{width:min(1320px,calc(100% - 56px))}
+main>#story .kicker{display:flex;align-items:center;gap:12px}
+main>#story .kicker:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--rust)}
+main>#story h2{max-width:24ch;margin:24px 0;font-size:clamp(36px,5vw,72px);line-height:1.06}
+main>#story p{margin:0;max-width:650px;font-size:15px}
+main>#story .pill{margin-top:30px}
+main>.feature{order:4;padding:0 4vw 5vw;background:var(--paper);color:var(--paper);overflow:visible}
+.featureLayout{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;position:relative;max-width:1440px;margin:auto}
+.featureVisual{grid-area:1/1;min-height:clamp(520px,66vw,850px);border-radius:30px;overflow:hidden}
+.featureVisual:after{background:linear-gradient(35deg,#20360ee8 0%,#20360e66 48%,transparent 100%)}
+.featureCopy{grid-area:1/1;z-index:2;align-self:end;justify-self:start;padding:clamp(28px,7vw,100px);max-width:780px}
+.featureCopy h2{font-size:clamp(42px,6.5vw,86px)}
+.featureCopy p{font-size:15px;max-width:560px}
+main>#candles{order:5;padding:clamp(90px,11vw,150px) 4vw;background:var(--paper)}
+.candleBlock{max-width:1440px;margin:auto;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,8vw,130px);align-items:start}
+.candleCopy{position:sticky;top:125px;padding:30px 0}
+.candleBlock h2{font-size:clamp(42px,5.5vw,72px)}
+.candleVisual{height:auto;min-height:520px;border-radius:28px}
+.candlePlaceholder{font-size:clamp(28px,3vw,44px)}
+main>#bracelets{order:6;padding:clamp(90px,11vw,150px) 4vw;background:var(--paper);border-top:1px solid #20360e20}
+#bracelets .wrap{width:min(1440px,100%)}
+#bracelets .sectionIntro{display:block;margin-bottom:60px}
+#bracelets .sectionIntro h2{font-size:clamp(44px,6vw,82px);max-width:780px}
+#bracelets .sectionIntro p{max-width:540px;margin-top:22px;font-size:15px}
+#bracelets .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:70px 24px}
+#bracelets .card:nth-child(3n + 2){transform:translateY(42px)}
+#bracelets .card:nth-child(3n){transform:translateY(18px)}
+#bracelets .cover{border-radius:24px;aspect-ratio:4/5}
+#bracelets .cardText h3{font-size:clamp(18px,2vw,26px)}
+main>.contact{order:7;padding:clamp(90px,12vw,160px) 4vw;text-align:left}
+.contact .wrap{width:min(1440px,100%)}
+.contact h2{font-size:clamp(48px,7vw,90px);max-width:850px}
+.contact p{margin:0;max-width:560px;font-size:15px}
+.contact .pill{margin-top:30px}
+@media(max-width:800px){
+ header{padding:10px 10px 0}
+ header nav{min-height:52px}
+ header .navlinks{display:none}
+ main>.hero{padding-top:105px}
+ .featureVisual{min-height:620px}
+ .candleBlock{grid-template-columns:1fr;gap:32px}
+ .candleCopy{position:relative;top:auto;padding:0}
+ .candleVisual{min-height:400px}
+ #bracelets .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 16px}
+ #bracelets .card:nth-child(n){transform:none}
+}
+@media(max-width:600px){
+ header{padding:8px 8px 0}
+ header nav{padding:6px 7px 6px 10px}
+ header .brand b{font-size:15px}
+ header .brand small{font-size:8px}
+ header nav>.pill{padding:9px 12px;font-size:10px}
+ main>.hero{padding-top:92px}
+ main>#story{padding:90px 0}
+ main>#story .wrap{width:calc(100% - 32px)}
+ main>#story h2{font-size:clamp(38px,11vw,54px)}
+ main>.feature{padding:0 12px 36px}
+ .featureVisual{min-height:560px;border-radius:22px}
+ .featureCopy{padding:25px}
+ .featureCopy h2{font-size:48px}
+ main>#candles{padding:80px 16px}
+ .candleVisual{min-height:300px}
+ main>#bracelets{padding:80px 16px}
+ #bracelets .grid{gap:34px 12px}
+ #bracelets .cover{border-radius:16px}
+ main>.contact{padding:80px 16px}
+}
+
 </style></head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div><div id="pageCurtain" aria-hidden="true"><div class="curtainTop"><span>WICK & WHISKERS CO.</span><span>OBJECTS OF AFFECTION</span></div><div class="curtainCounter"><span id="curtainCount">00</span><span class="curtainBar"><i id="curtainBar"></i></span><span>LOADING THE LITTLE THINGS</span></div></div><div id="custom-cursor" aria-hidden="true">VIEW</div>

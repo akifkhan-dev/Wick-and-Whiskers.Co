@@ -44,7 +44,7 @@
 
   <style>
     /* ==========================================================================
-       DESIGN TOKENS & BASE EDITORIAL STYLES (RELEAF.BIO VISUAL SYSTEM)
+       DESIGN TOKENS & BASE EDITORIAL STYLES (WICK & WHISKERS EDITORIAL SYSTEM)
        ========================================================================== */
     :root {
       --canvas: #F6F5F0;
@@ -488,7 +488,7 @@
         <a href="#benefits" class="px-4 py-2 rounded-full text-sm font-medium text-obsidian/80 hover:text-obsidian hover:bg-sage/70 transition-colors">Details</a>
         <a href="#collection" class="px-4 py-2 rounded-full text-sm font-medium text-obsidian/80 hover:text-obsidian hover:bg-sage/70 transition-colors">Bracelets</a>
         <a href="#sustainability" class="px-4 py-2 rounded-full text-sm font-medium text-obsidian/80 hover:text-obsidian hover:bg-sage/70 transition-colors">Our Values</a>
-        <a href="#about" class="px-4 py-2 rounded-full text-sm font-medium text-obsidian/80 hover:text-obsidian hover:bg-sage/70 transition-colors">About</a>
+        <a href="https://www.instagram.com/wickandwhiskers.co/" target="_blank" rel="noopener" class="px-4 py-2 rounded-full text-sm font-medium text-obsidian/80 hover:text-obsidian hover:bg-sage/70 transition-colors">About</a>
       </div>
 
       <!-- Right Controls: Bag + Menu -->
@@ -576,7 +576,7 @@
               <span class="font-mono text-xs sm:text-sm text-canvas/40">04</span> Sustainability
             </span>
           </a>
-          <a href="#about" class="menu-nav-link group block overflow-hidden">
+          <a href="https://www.instagram.com/wickandwhiskers.co/" target="_blank" rel="noopener" class="menu-nav-link group block overflow-hidden">
             <span class="menu-link-inner flex items-baseline gap-4 text-4xl sm:text-6xl lg:text-7xl font-bold display-tight text-canvas group-hover:text-honey transition-colors" style="transition-delay: 0.32s">
               <span class="font-mono text-xs sm:text-sm text-canvas/40">05</span> About Studio
             </span>
@@ -1318,7 +1318,7 @@
           <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-obsidian/45 mb-4">Craft</p>
           <ul class="space-y-2.5 font-medium text-obsidian/80">
             <li><a href="#standards" class="hover:text-forest transition-colors">IFRA Standards</a></li>
-            <li><a href="#about" class="hover:text-forest transition-colors">About Studio</a></li>
+            <li><a href="https://www.instagram.com/wickandwhiskers.co/" target="_blank" rel="noopener" class="hover:text-forest transition-colors">About Studio</a></li>
             <li><button type="button" onclick="openQuickView(9)" class="hover:text-forest transition-colors">Signature Combo Set</button></li>
             <li><button type="button" onclick="openCart()" class="hover:text-forest transition-colors">Bracelet Enquiry</button></li>
           </ul>
@@ -1415,11 +1415,11 @@
           <!-- Structured Specs Grid -->
           <div class="mt-6 grid grid-cols-2 gap-3 border-y hairline py-5 text-xs">
             <div class="rounded-2xl bg-white/80 border hairline p-3.5">
-              <span class="block font-mono text-[10px] uppercase tracking-wider text-obsidian/45 mb-1">Scent Notes</span>
+              <span class="block font-mono text-[10px] uppercase tracking-wider text-obsidian/45 mb-1">About this piece</span>
               <span id="qv-scent" class="font-semibold text-obsidian"></span>
             </div>
             <div class="rounded-2xl bg-white/80 border hairline p-3.5">
-              <span class="block font-mono text-[10px] uppercase tracking-wider text-obsidian/45 mb-1">Burn Time</span>
+              <span class="block font-mono text-[10px] uppercase tracking-wider text-obsidian/45 mb-1">Photo angles</span>
               <span id="qv-burn" class="font-semibold text-obsidian"></span>
             </div>
             <div class="rounded-2xl bg-white/80 border hairline p-3.5">
@@ -1517,7 +1517,7 @@
         </div>
         <div class="flex items-center justify-between mb-5">
           <span class="font-semibold text-base text-obsidian">Selected items</span>
-          <span id="cart-subtotal" class="text-2xl font-bold text-forest tabular-nums">₹0</span>
+          <span id="cart-subtotal" class="text-2xl font-bold text-forest tabular-nums">0 items</span>
         </div>
 
         <button
@@ -1639,288 +1639,24 @@
     ];
 
     /* ========================================================================
-       BESPOKE DYNAMIC INLINE SVG FALLBACK GENERATOR (NON-BASE64 UTF-8 URI)
+       BRACELET IMAGE HANDLING (NON-BASE64 UTF-8 URI)
        ------------------------------------------------------------------------
        Every <img> loads its exact `Images/...` file first. If running in a
        preview sandbox without local image files, `onerror` gracefully swaps
        in a unique, high-craft sculptural candle illustration matching the
        exact product silhouette & angle (Front / Side / Top / Measurements /
-       Combo) in the Releaf #20360E / #FABC0F / #F6F5F0 / #E7ECE2 palette.
+       Combo) in the Wick & Whiskers palette / #FABC0F / #F6F5F0 / #E7ECE2 palette.
        ======================================================================== */
-    function createCandleFallbackSVG(product, imgObj) {
-      const code = product.code;
-      const label = (imgObj && imgObj.label) ? imgObj.label.toUpperCase() : 'FRONT';
-      const type = (imgObj && imgObj.type) ? imgObj.type : 'front';
-      const silhouette = product.silhouette || 'ribbed';
-
-      // Per-product subtle warm studio tones
-      const bgTones = [
-        ['#EFECE3', '#E3E9DA'],
-        ['#EAEFE4', '#F3EFE4'],
-        ['#F2EFE6', '#DCE5D1'],
-        ['#E8ECE1', '#F4F1E8'],
-        ['#EFECE2', '#E5EBDC'],
-        ['#E7ECE2', '#F5F2E9'],
-        ['#F1EDE3', '#E0E7D7'],
-        ['#E6ECE0', '#F3EFE5'],
-        ['#EFECE4', '#DCE4D2'],
-        ['#20360E', '#182A0A'],
-        ['#EAEFE3', '#F4F1E8'],
-      ];
-      const [bgA, bgB] = bgTones[(product.id - 1) % bgTones.length];
-      const isDarkCard = type === 'combo';
-
-      let artwork = '';
-
-      if (type === 'measurement') {
-        // Architectural Technical CAD Blueprint Diagram with Ruler Ticks
-        artwork = `
-          <defs>
-            <pattern id="grid-${product.id}" width="32" height="32" patternUnits="userSpaceOnUse">
-              <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#20360E" stroke-opacity="0.09" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="600" height="600" fill="#F6F5F0"/>
-          <rect width="600" height="600" fill="url(#grid-${product.id})"/>
-          <!-- Outer Drafting Frame -->
-          <rect x="28" y="28" width="544" height="544" rx="20" fill="none" stroke="#20360E" stroke-opacity="0.22" stroke-width="1.5"/>
-          <!-- Top View Concentric Vessel Diagram -->
-          <circle cx="300" cy="295" r="146" fill="#E7ECE2" stroke="#20360E" stroke-width="2"/>
-          <circle cx="300" cy="295" r="122" fill="#F6F5F0" stroke="#20360E" stroke-dasharray="6 5" stroke-width="1.5"/>
-          <circle cx="300" cy="295" r="64" fill="#FABC0F" fill-opacity="0.22" stroke="#FBAA19" stroke-width="1.5"/>
-          <circle cx="300" cy="295" r="7" fill="#20360E"/>
-          <!-- Crosshair Axes -->
-          <line x1="120" y1="295" x2="480" y2="295" stroke="#20360E" stroke-opacity="0.35" stroke-dasharray="4 4"/>
-          <line x1="300" y1="115" x2="300" y2="475" stroke="#20360E" stroke-opacity="0.35" stroke-dasharray="4 4"/>
-          <!-- Diameter Caliper Line -->
-          <line x1="154" y1="112" x2="446" y2="112" stroke="#20360E" stroke-width="2"/>
-          <line x1="154" y1="100" x2="154" y2="145" stroke="#20360E" stroke-width="1.5"/>
-          <line x1="446" y1="100" x2="446" y2="145" stroke="#20360E" stroke-width="1.5"/>
-          <rect x="235" y="96" width="130" height="30" rx="15" fill="#20360E"/>
-          <text x="300" y="116" text-anchor="middle" fill="#FABC0F" font-family="monospace" font-size="13" font-weight="700">Ø ${product.dimensions.split('×')[0].trim()} CM</text>
-          <!-- Ruler Ticks Along Bottom -->
-          <line x1="90" y1="508" x2="510" y2="508" stroke="#20360E" stroke-width="1.5"/>
-          ${Array.from({ length: 22 }, (_, i) => {
-            const x = 90 + i * 20;
-            const h = i % 5 === 0 ? 18 : 9;
-            return `<line x1="${x}" y1="508" x2="${x}" y2="${508 - h}" stroke="#20360E" stroke-width="1.4"/>`;
-          }).join('')}
-          <text x="52" y="66" fill="#20360E" font-family="monospace" font-size="12" font-weight="700" letter-spacing="2">TECHNICAL SPEC // ${code}</text>
-          <text x="548" y="66" text-anchor="end" fill="#20360E" fill-opacity="0.6" font-family="monospace" font-size="12">${product.dimensions}</text>
-          <text x="300" y="544" text-anchor="middle" fill="#20360E" fill-opacity="0.7" font-family="monospace" font-size="11" letter-spacing="2">WICK &amp; WHISKERS® ARCHITECTURAL TOLERANCE ±1.5MM</text>
-        `;
-      } else if (type === 'top') {
-        // Overhead Melt Pool & Wick View
-        artwork = `
-          <defs>
-            <radialGradient id="topBg-${product.id}" cx="50%" cy="45%" r="60%">
-              <stop offset="0%" stop-color="${bgA}"/>
-              <stop offset="100%" stop-color="${bgB}"/>
-            </radialGradient>
-            <radialGradient id="waxGlow-${product.id}" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FABC0F" stop-opacity="0.55"/>
-              <stop offset="55%" stop-color="#F6F5F0" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="#E4DFD1"/>
-            </radialGradient>
-          </defs>
-          <rect width="600" height="600" fill="url(#topBg-${product.id})"/>
-          <ellipse cx="308" cy="316" rx="168" ry="168" fill="#20360E" fill-opacity="0.09"/>
-          <!-- Outer Rim -->
-          <circle cx="300" cy="300" r="165" fill="#20360E"/>
-          <circle cx="300" cy="300" r="152" fill="#F6F5F0"/>
-          <!-- Botanical Wax Pool -->
-          <circle cx="300" cy="300" r="136" fill="url(#waxGlow-${product.id})"/>
-          <circle cx="300" cy="300" r="95" fill="none" stroke="#FBAA19" stroke-opacity="0.4" stroke-width="1.5"/>
-          <!-- Braided Wick & Flame Core -->
-          ${silhouette === 'bowl' ? `
-            <circle cx="255" cy="300" r="14" fill="#FABC0F" fill-opacity="0.45"/>
-            <circle cx="255" cy="300" r="5" fill="#0F1011"/>
-            <circle cx="345" cy="300" r="14" fill="#FABC0F" fill-opacity="0.45"/>
-            <circle cx="345" cy="300" r="5" fill="#0F1011"/>
-          ` : `
-            <circle cx="300" cy="300" r="22" fill="#FABC0F" fill-opacity="0.38"/>
-            <circle cx="300" cy="300" r="7" fill="#0F1011"/>
-            <circle cx="300" cy="300" r="3" fill="#FABC0F"/>
-          `}
-          <text x="42" y="56" fill="#20360E" font-family="monospace" font-size="12" font-weight="700" letter-spacing="2">${code} — TOP VIEW</text>
-          <text x="558" y="556" text-anchor="end" fill="#20360E" fill-opacity="0.6" font-family="monospace" font-size="11" letter-spacing="1.5">CLEAN BOTANICAL MELT POOL</text>
-        `;
-      } else if (type === 'combo') {
-        // Product 10 Signature Combo Set Artwork (Rich Dark Forest Edition)
-        artwork = `
-          <defs>
-            <radialGradient id="comboGlow" cx="50%" cy="35%" r="55%">
-              <stop offset="0%" stop-color="#FABC0F" stop-opacity="0.32"/>
-              <stop offset="100%" stop-color="#20360E" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="vesselA" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#F6F5F0"/>
-              <stop offset="65%" stop-color="#EAE6DA"/>
-              <stop offset="100%" stop-color="#D7D2C2"/>
-            </linearGradient>
-            <linearGradient id="vesselB" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#E7ECE2"/>
-              <stop offset="100%" stop-color="#C9D5BE"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="600" fill="#20360E"/>
-          <rect width="600" height="600" fill="url(#comboGlow)"/>
-          <!-- Studio Pedestal -->
-          <rect x="70" y="455" width="460" height="24" rx="12" fill="#162609"/>
-          <ellipse cx="220" cy="456" rx="88" ry="16" fill="#0F1011" fill-opacity="0.35"/>
-          <ellipse cx="385" cy="456" rx="92" ry="16" fill="#0F1011" fill-opacity="0.35"/>
-          <!-- Candle 1 (Tall Ribbed) -->
-          <rect x="148" y="218" width="144" height="238" rx="22" fill="url(#vesselA)"/>
-          <line x1="176" y1="224" x2="176" y2="450" stroke="#20360E" stroke-opacity="0.1" stroke-width="2"/>
-          <line x1="204" y1="224" x2="204" y2="450" stroke="#20360E" stroke-opacity="0.1" stroke-width="2"/>
-          <line x1="232" y1="224" x2="232" y2="450" stroke="#20360E" stroke-opacity="0.1" stroke-width="2"/>
-          <line x1="260" y1="224" x2="260" y2="450" stroke="#20360E" stroke-opacity="0.1" stroke-width="2"/>
-          <rect x="175" y="315" width="90" height="62" rx="10" fill="#20360E"/>
-          <text x="220" y="344" text-anchor="middle" fill="#FABC0F" font-family="monospace" font-size="10" font-weight="700">DAY POUR</text>
-          <text x="220" y="362" text-anchor="middle" fill="#F6F5F0" font-family="sans-serif" font-size="9">SAGE • OAT</text>
-          <!-- Wick + Flame 1 -->
-          <line x1="220" y1="218" x2="220" y2="196" stroke="#0F1011" stroke-width="3"/>
-          <path d="M220 142 C236 164 238 184 220 198 C202 184 204 164 220 142 Z" fill="#FABC0F"/>
-          <path d="M220 164 C228 176 228 186 220 194 C212 186 212 176 220 164 Z" fill="#FFF8DC"/>
-          <!-- Candle 2 (Sculptural Vessel) -->
-          <rect x="312" y="264" width="150" height="192" rx="28" fill="url(#vesselB)"/>
-          <rect x="342" y="332" width="90" height="62" rx="10" fill="#0F1011"/>
-          <text x="387" y="360" text-anchor="middle" fill="#FABC0F" font-family="monospace" font-size="10" font-weight="700">NIGHT POUR</text>
-          <text x="387" y="378" text-anchor="middle" fill="#F6F5F0" font-family="sans-serif" font-size="9">CEDAR • FIG</text>
-          <!-- Wick + Flame 2 -->
-          <line x1="387" y1="264" x2="387" y2="242" stroke="#0F1011" stroke-width="3"/>
-          <path d="M387 190 C402 210 404 228 387 242 C370 228 372 210 387 190 Z" fill="#FABC0F"/>
-          <path d="M387 210 C394 220 394 230 387 238 C380 230 380 220 387 210 Z" fill="#FFF8DC"/>
-          <text x="42" y="54" fill="#FABC0F" font-family="monospace" font-size="12" font-weight="700" letter-spacing="2">NO. 10 — SIGNATURE DUO SET</text>
-          <text x="558" y="556" text-anchor="end" fill="#F6F5F0" fill-opacity="0.65" font-family="monospace" font-size="11" letter-spacing="1.5">WICK &amp; WHISKERS® BOTANICAL STUDIO</text>
-        `;
-      } else {
-        // Front & Side Elevation Sculptural Vessels (Unique per silhouette)
-        const isSide = type === 'side';
-        const shiftX = isSide ? 14 : 0;
-        const vesselFill = isSide ? '#E5E1D4' : '#F8F6F0';
-        const accentFill = product.id % 2 === 0 ? '#E7ECE2' : '#F4EFE4';
-
-        let bodyShape = '';
-        if (silhouette === 'bubble') {
-          bodyShape = `
-            <g transform="translate(${shiftX}, 0)">
-              ${[0, 1, 2].map(r => [0, 1, 2].map(c => `
-                <circle cx="${234 + c * 66}" cy="${270 + r * 64}" r="36" fill="${vesselFill}" stroke="#20360E" stroke-opacity="0.14" stroke-width="1.5"/>
-              `).join('')).join('')}
-            </g>
-          `;
-        } else if (silhouette === 'arch') {
-          bodyShape = `
-            <path d="M204 456 L204 268 C204 210 396 210 396 268 L396 456 Z" fill="${vesselFill}" stroke="#20360E" stroke-opacity="0.14" stroke-width="1.5" transform="translate(${shiftX},0)"/>
-            <path d="M242 456 L242 320 C242 284 358 284 358 320 L358 456 Z" fill="${accentFill}" stroke="#20360E" stroke-opacity="0.1" stroke-width="1.2" transform="translate(${shiftX},0)"/>
-          `;
-        } else if (silhouette === 'bowl') {
-          bodyShape = `
-            <path d="M168 310 L432 310 L408 432 C402 450 384 458 360 458 L240 458 C216 458 198 450 192 432 Z" fill="#20360E" transform="translate(${shiftX},0)"/>
-            <ellipse cx="${300 + shiftX}" cy="310" rx="132" ry="20" fill="${vesselFill}" stroke="#20360E" stroke-width="2"/>
-            <rect x="${248 + shiftX}" y="366" width="104" height="44" rx="10" fill="#F6F5F0"/>
-            <text x="${300 + shiftX}" y="386" text-anchor="middle" fill="#20360E" font-family="monospace" font-size="9" font-weight="700">${code}</text>
-            <text x="${300 + shiftX}" y="400" text-anchor="middle" fill="#20360E" font-family="sans-serif" font-size="8.5">TWIN WICK</text>
-          `;
-        } else if (silhouette === 'dome') {
-          bodyShape = `
-            <path d="M188 456 L188 334 C188 242 412 242 412 334 L412 456 Z" fill="${accentFill}" stroke="#20360E" stroke-opacity="0.18" stroke-width="1.5" transform="translate(${shiftX},0)"/>
-            <rect x="${242 + shiftX}" y="352" width="116" height="58" rx="12" fill="#20360E"/>
-            <text x="${300 + shiftX}" y="378" text-anchor="middle" fill="#FABC0F" font-family="monospace" font-size="10" font-weight="700">${code}</text>
-            <text x="${300 + shiftX}" y="396" text-anchor="middle" fill="#F6F5F0" font-family="sans-serif" font-size="9">BOTANICAL</text>
-          `;
-        } else if (silhouette === 'knot') {
-          bodyShape = `
-            <g transform="translate(${shiftX},0)">
-              <rect x="208" y="254" width="184" height="196" rx="68" fill="${vesselFill}" stroke="#20360E" stroke-opacity="0.15" stroke-width="1.5"/>
-              <path d="M214 316 C265 280 335 352 386 316" fill="none" stroke="#20360E" stroke-opacity="0.16" stroke-width="14" stroke-linecap="round"/>
-              <path d="M214 378 C265 342 335 414 386 378" fill="none" stroke="#20360E" stroke-opacity="0.12" stroke-width="14" stroke-linecap="round"/>
-            </g>
-          `;
-        } else if (silhouette === 'wave') {
-          bodyShape = `
-            <path d="M220 220 C205 268 232 308 214 358 C202 394 222 426 218 456 L382 456 C386 426 366 394 378 358 C396 308 369 268 380 220 Z" fill="${vesselFill}" stroke="#20360E" stroke-opacity="0.15" stroke-width="1.5" transform="translate(${shiftX},0)"/>
-          `;
-        } else if (silhouette === 'apothecary') {
-          bodyShape = `
-            <rect x="${208 + shiftX}" y="244" width="184" height="212" rx="22" fill="#3B2B15" fill-opacity="0.88"/>
-            <rect x="${216 + shiftX}" y="254" width="168" height="194" rx="16" fill="#FBAA19" fill-opacity="0.22"/>
-            <rect x="${238 + shiftX}" y="316" width="124" height="84" rx="10" fill="#F6F5F0"/>
-            <text x="${300 + shiftX}" y="346" text-anchor="middle" fill="#20360E" font-family="monospace" font-size="10" font-weight="700">WICK &amp; WHISKERS</text>
-            <text x="${300 + shiftX}" y="366" text-anchor="middle" fill="#0F1011" font-family="sans-serif" font-size="11" font-weight="700">${code}</text>
-            <text x="${300 + shiftX}" y="384" text-anchor="middle" fill="#20360E" font-family="monospace" font-size="9">100% PLANT WAX</text>
-          `;
-        } else {
-          // Ribbed / Jar / Atelier Architectural Cylinder
-          bodyShape = `
-            <rect x="${208 + shiftX}" y="228" width="184" height="228" rx="24" fill="${vesselFill}" stroke="#20360E" stroke-opacity="0.15" stroke-width="1.5"/>
-            ${silhouette === 'ribbed' || silhouette === 'jar' ? `
-              <line x1="${238 + shiftX}" y1="234" x2="${238 + shiftX}" y2="450" stroke="#20360E" stroke-opacity="0.1" stroke-width="2"/>
-              <line x1="${268 + shiftX}" y1="234" x2="${268 + shiftX}" y2="450" stroke="#20360E" stroke-opacity="0.1" stroke-width="2"/>
-              <line x1="${300 + shiftX}" y1="234" x2="${300 + shiftX}" y2="450" stroke="#20360E" stroke-opacity="0.1" stroke-width="2"/>
-              <line x1="${332 + shiftX}" y1="234" x2="${332 + shiftX}" y2="450" stroke="#20360E" stroke-opacity="0.1" stroke-width="2"/>
-              <line x1="${362 + shiftX}" y1="234" x2="${362 + shiftX}" y2="450" stroke="#20360E" stroke-opacity="0.1" stroke-width="2"/>
-            ` : ''}
-            <rect x="${244 + shiftX}" y="316" width="112" height="74" rx="12" fill="#20360E"/>
-            <text x="${300 + shiftX}" y="346" text-anchor="middle" fill="#FABC0F" font-family="monospace" font-size="10" font-weight="700">${code}</text>
-            <text x="${300 + shiftX}" y="366" text-anchor="middle" fill="#F6F5F0" font-family="sans-serif" font-size="9.5" font-weight="600">PET-SAFE WAX</text>
-          `;
-        }
-
-        const flameY = silhouette === 'bowl' ? 286 : 206;
-
-        artwork = `
-          <defs>
-            <linearGradient id="bg-${product.id}-${type}" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="${bgA}"/>
-              <stop offset="100%" stop-color="${bgB}"/>
-            </linearGradient>
-            <radialGradient id="halo-${product.id}-${type}" cx="50%" cy="30%" r="36%">
-              <stop offset="0%" stop-color="#FABC0F" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#FABC0F" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect width="600" height="600" fill="url(#bg-${product.id}-${type})"/>
-          <rect width="600" height="600" fill="url(#halo-${product.id}-${type})"/>
-          <!-- Architectural Plinth & Ground Shadow -->
-          <rect x="115" y="456" width="370" height="22" rx="11" fill="#20360E" fill-opacity="0.08"/>
-          <ellipse cx="${300 + shiftX}" cy="458" rx="118" ry="16" fill="#20360E" fill-opacity="0.14"/>
-          <!-- Candle Vessel Silhouette -->
-          ${bodyShape}
-          <!-- Wick & Luminous Botanical Flame -->
-          <line x1="${300 + shiftX}" y1="${flameY + 24}" x2="${300 + shiftX}" y2="${flameY}" stroke="#0F1011" stroke-width="3" stroke-linecap="round"/>
-          <path d="M${300 + shiftX} ${flameY - 56} C${318 + shiftX} ${flameY - 32} ${320 + shiftX} ${flameY - 12} ${300 + shiftX} ${flameY + 2} C${280 + shiftX} ${flameY - 12} ${282 + shiftX} ${flameY - 32} ${300 + shiftX} ${flameY - 56} Z" fill="#FABC0F"/>
-          <path d="M${300 + shiftX} ${flameY - 32} C${308 + shiftX} ${flameY - 20} ${309 + shiftX} ${flameY - 8} ${300 + shiftX} ${flameY - 1} C${291 + shiftX} ${flameY - 8} ${292 + shiftX} ${flameY - 20} ${300 + shiftX} ${flameY - 32} Z" fill="#FFFDF2"/>
-          <!-- Editorial Metadata Stamps -->
-          <text x="40" y="54" fill="#20360E" font-family="monospace" font-size="12" font-weight="700" letter-spacing="2">${code} // ${label}</text>
-          <text x="560" y="54" text-anchor="end" fill="#20360E" fill-opacity="0.55" font-family="monospace" font-size="11">${product.category.toUpperCase()}</text>
-          <text x="300" y="542" text-anchor="middle" fill="#20360E" fill-opacity="0.65" font-family="monospace" font-size="11" letter-spacing="2">WICK &amp; WHISKERS® • ${product.burnTime.toUpperCase()}</text>
-        `;
-      }
-
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">${artwork}</svg>`;
-      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-    }
-
-    // Helper: Safely attach fallback to any <img> referencing a product angle
     function bindImageFallback(imgEl, product, imgObj) {
       if (!imgEl) return;
-      imgEl.onerror = function () {
-        this.onerror = null;
-        this.src = createCandleFallbackSVG(product, imgObj);
-      };
-      // Handle already-failed image loads before listener attached
-      if (imgEl.complete && imgEl.naturalWidth === 0) {
-        imgEl.src = createCandleFallbackSVG(product, imgObj);
-      }
+      imgEl.onerror = function () { this.onerror = null; this.style.opacity = '0'; };
     }
 
     /* ========================================================================
        FORMAT CURRENCY & TOAST NOTIFICATIONS
        ======================================================================== */
     function formatPrice(num) {
-      return ''' + Number(num).toLocaleString('en-IN');
+      return '';
     }
 
     let toastTimer = null;
@@ -2208,12 +1944,12 @@
       document.getElementById('qv-code').textContent = product.code;
       document.getElementById('qv-category').textContent = product.category;
       document.getElementById('qv-title').textContent = product.title;
-      document.getElementById('qv-price').textContent = 'Enquire';
+      document.getElementById('qv-price').textContent = 'Ask us';
       document.getElementById('qv-desc').textContent = product.description;
-      document.getElementById('qv-scent').textContent = product.scent;
-      document.getElementById('qv-burn').textContent = product.burnTime;
-      document.getElementById('qv-wax').textContent = product.wax;
-      document.getElementById('qv-dims').textContent = product.dimensions;
+      document.getElementById('qv-scent').textContent = product.description;
+      document.getElementById('qv-burn').textContent = product.images.length + ' views';
+      document.getElementById('qv-wax').textContent = 'Wick & Whiskers Co.';
+      document.getElementById('qv-dims').textContent = 'Thoughtfully chosen';
       document.getElementById('qv-qty-val').textContent = activeQvQty;
 
       // Render angle-switcher pills dynamically for this product
@@ -2289,7 +2025,7 @@
     }
 
     /* ========================================================================
-       SIGNATURE RELEAF.BIO ANIMATION ENGINE
+       WICK & WHISKERS MOTION ENGINE
        ======================================================================== */
 
     // 1. Preloader Curtain Reveal (00 -> 100)

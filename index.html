@@ -7,13 +7,14 @@
   <title>Wick &amp; Whiskers Co. — Little things, lovely moments</title>
   <meta name="description" content="Thoughtful bracelets and cozy comforts from Wick &amp; Whiskers Co." />
 
-  <!-- Google Fonts: Plus Jakarta Sans & Space Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Mono:wght@400;700&display=swap"
-    rel="stylesheet"
-  />
+  
+<!-- Google Fonts: Luxury Editorial Typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap"
+  rel="stylesheet"
+/>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -31,10 +32,12 @@
             sage: '#1C2638',
             sageDeep: '#36496B',
           },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"Space Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
+          
+fontFamily: {
+  sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+  display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+  mono: ['"DM Mono"', 'monospace'],
+},
           borderRadius: {
             '3xl': '24px',
             '4xl': '32px',
@@ -70,10 +73,14 @@
     html, body {
       background-color: var(--canvas);
       color: var(--obsidian);
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: 'Manrope', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
     }
 
     ::selection {
@@ -290,7 +297,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Space Mono', monospace;
+      font-family: 'DM Mono', monospace;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.12em;

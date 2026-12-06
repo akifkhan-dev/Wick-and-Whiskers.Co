@@ -435,30 +435,30 @@ html::-webkit-scrollbar {
   display: none;
 }
 
-/* Custom scrollbar track */
+/* Scroll progress bar background */
 #progressBarContainer {
   position: fixed;
   top: 0;
   right: 0;
-  width: 7px;
+  width: 10px;
   height: 100%;
-  background: rgba(172, 151, 198, 0.35);
+  background: rgba(32, 54, 14, 0.08);
   z-index: 9999;
   pointer-events: none;
 }
 
-/* Gradient scroll indicator */
+/* Scroll progress indicator */
 #progressBar {
   position: fixed;
   top: 0;
   right: 0;
-  width: 7px;
+  width: 10px;
   height: 0;
   opacity: 0;
   background: linear-gradient(
     to top,
-    #B6F01F,
-    #FF377A
+    var(--forest),
+    var(--amber)
   );
   z-index: 10000;
   pointer-events: none;
@@ -695,7 +695,7 @@ html::-webkit-scrollbar {
         </div>
 
         <!-- Split Grid: Massive Masked Display Headline + Floating Parallax Visual -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end pt-10 sm:pt-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start pt-10 sm:pt-14">
           <!-- Headline Column -->
           <div class="lg:col-span-7 xl:col-span-8">
             <p class="hero-fade font-mono text-xs uppercase tracking-[0.2em] text-forest mb-5" style="transition-delay: 0.1s">
@@ -765,13 +765,13 @@ html::-webkit-scrollbar {
           </div>
 
           <!-- Floating Hero Visual Card with Scroll Parallax -->
-          <div class="lg:col-span-5 xl:col-span-4 hero-fade" style="transition-delay: 0.42s">
-            <div class="relative rounded-4xl overflow-hidden bg-sage border hairline aspect-[4/5] shadow-[0_24px_60px_rgba(32,54,14,0.10)] group">
+          <div class="lg:col-span-5 xl:col-span-4 hero-fade lg:mt-20" style="transition-delay: 0.42s">
+            <div class="relative rounded-4xl overflow-hidden bg-sage border hairline aspect-[16/9] shadow-[0_24px_60px_rgba(32,54,14,0.10)] group">
               <img
                 id="heroImage"
                 src="https://raw.githubusercontent.com/akifkhan-dev/Wick-and-Whiskers.Co/main/Images/1%20of%20Front.jpg"
                 alt="Interlock gold cuff from Wick & Whiskers Co."
-                class="w-full h-full object-cover scale-110 will-change-transform"
+                class="w-full h-full object-cover will-change-transform"
                 data-parallax="0.14"
               />
               <!-- Subtle warm vignette -->

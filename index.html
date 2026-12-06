@@ -426,22 +426,43 @@ fontFamily: {
       will-change: transform;
     }
 
-    /* Subtle custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--canvas);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(32, 54, 14, 0.25);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(32, 54, 14, 0.45);
-    }
+/* Hide the default browser scrollbar */
+html {
+  scrollbar-width: none;
+}
 
+html::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scroll progress bar background */
+#progressBarContainer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 100%;
+  background: rgba(32, 54, 14, 0.08);
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Scroll progress indicator */
+#progressBar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 0;
+  opacity: 0;
+  background: linear-gradient(
+    to top,
+    var(--forest),
+    var(--amber)
+  );
+  z-index: 10000;
+  pointer-events: none;
+}
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
@@ -463,6 +484,8 @@ fontFamily: {
 </head>
 
 <body class="bg-canvas text-obsidian antialiased selection:bg-honey selection:text-obsidian">
+<div id="progressBarContainer"></div>
+<div id="progressBar"></div>
 
   <!-- ========================================================================
        TOP SCROLL PROGRESS HAIRLINE (#FABC0F)
@@ -1121,8 +1144,41 @@ fontFamily: {
         <div class="flex flex-wrap items-center gap-6 text-sm font-medium text-obsidian/80">
           <a href="#bracelets" class="hover:text-forest transition-colors">Bracelets</a>
           <a href="#candles" class="hover:text-forest transition-colors">Candles</a>
-          <a href="https://www.instagram.com/wickandwhiskers.co/" target="_blank" rel="noopener" class="hover:text-forest transition-colors">Instagram ↗</a>
-        </div>
+          <a
+  href="https://www.instagram.com/wickandwhiskers.co/"
+  target="_blank"
+  rel="noopener"
+  class="inline-flex items-center gap-2 hover:text-forest transition-colors"
+  aria-label="Visit our Instagram"
+>
+  Instagram
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="instagram-gradient" x1="0" y1="24" x2="24" y2="0">
+        <stop offset="0%" stop-color="#FFDB8B"/>
+        <stop offset="25%" stop-color="#EE653D"/>
+        <stop offset="50%" stop-color="#D42E81"/>
+        <stop offset="75%" stop-color="#A237B6"/>
+        <stop offset="100%" stop-color="#3E5FBC"/>
+      </linearGradient>
+    </defs>
+    <rect x="1" y="1" width="22" height="22" rx="6"
+      fill="url(#instagram-gradient)"/>
+    <rect x="5" y="5" width="14" height="14" rx="4"
+      stroke="white" stroke-width="1.8"/>
+    <circle cx="12" cy="12" r="3.5"
+      stroke="white" stroke-width="1.8"/>
+    <circle cx="17" cy="7" r="1.1" fill="white"/>
+  </svg>
+</a>
+      </div>
       </div>
 
       <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-obsidian/50">
@@ -1703,5 +1759,25 @@ fontFamily: {
       });
     });
   </script>
+  <script>
+  const progressBar = document.querySelector("#progressBar");
+
+  function updateProgressBar() {
+    const totalPageHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = totalPageHeight > 0
+      ? (window.scrollY / totalPageHeight) * 100
+      : 0;
+
+    progressBar.style.height = `${progress}%`;
+    progressBar.style.opacity = progress > 0 ? "1" : "0";
+  }
+
+  window.addEventListener("scroll", updateProgressBar);
+  window.addEventListener("resize", updateProgressBar);
+
+  updateProgressBar();
+</script>
 </body>
 </html>

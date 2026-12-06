@@ -426,7 +426,7 @@ fontFamily: {
       will-change: transform;
     }
 
-/* Hide the default browser scrollbar */
+/* Hide default scrollbar */
 html {
   scrollbar-width: none;
 }
@@ -435,30 +435,30 @@ html::-webkit-scrollbar {
   display: none;
 }
 
-/* Scroll progress bar background */
+/* Custom scrollbar track */
 #progressBarContainer {
   position: fixed;
   top: 0;
   right: 0;
-  width: 10px;
+  width: 7px;
   height: 100%;
-  background: rgba(32, 54, 14, 0.08);
+  background: rgba(172, 151, 198, 0.35);
   z-index: 9999;
   pointer-events: none;
 }
 
-/* Scroll progress indicator */
+/* Gradient scroll indicator */
 #progressBar {
   position: fixed;
   top: 0;
   right: 0;
-  width: 10px;
+  width: 7px;
   height: 0;
   opacity: 0;
   background: linear-gradient(
     to top,
-    var(--forest),
-    var(--amber)
+    #B6F01F,
+    #FF377A
   );
   z-index: 10000;
   pointer-events: none;

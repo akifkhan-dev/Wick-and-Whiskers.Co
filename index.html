@@ -453,6 +453,7 @@ html::-webkit-scrollbar {
       html.scroll-smooth { scroll-behavior:auto; }
     }
 
+    #cuffSpecs dt, #cuffSpecs dd { display: inline; }
   </style>
 </head>
 
@@ -1221,6 +1222,13 @@ html::-webkit-scrollbar {
           <div id="modalIndex" class="font-mono text-xs uppercase tracking-[0.2em] text-white font-bold"></div>
           <h2 id="modalTitle" class="mt-3 text-3xl sm:text-4xl font-bold heading-tight text-white"></h2>
           <p id="modalDesc" class="mt-4 text-sm sm:text-base text-white leading-relaxed"></p>
+          <dl id="cuffSpecs" hidden class="mt-4 text-sm sm:text-base text-white leading-relaxed">
+            <div><dt class="inline font-semibold">Closure:</dt> <dd class="inline">Slip-on</dd></div>
+            <div><dt class="inline font-semibold">Color:</dt> <dd class="inline">Gold</dd></div>
+            <div><dt class="inline font-semibold">Base metal:</dt> <dd class="inline">Alloy</dd></div>
+            <div><dt class="inline font-semibold">Sizing:</dt> <dd class="inline">Adjustable</dd></div>
+            <div><dt class="inline font-semibold">Inside width:</dt> <dd class="inline" id="cuffWidth"></dd></div>
+          </dl>
         </div>
 
         <div class="mt-8 pt-6 border-t hairline flex flex-col gap-5">
@@ -1256,13 +1264,13 @@ html::-webkit-scrollbar {
        ======================================================================== -->
   <script>
     const products = [
-      { id: 1, name: 'Interlock Gold Cuff', desc: 'An open gold-tone cuff with a sculptural interlocking detail.', images: ['1 of Front.webp', '1 of side.webp', '1 of Top.webp', '1 of top measurement.webp'] },
-      { id: 2, name: 'Double Heart Cuff', desc: 'A delicate gold-tone cuff finished with two open hearts.', images: ['2 of front.webp', '2 of side.webp', '2 of top.webp', '2 of top measurement.webp'] },
-      { id: 3, name: 'Sculpted Gold Cuff', desc: 'A minimal gold-tone cuff with a softly sculpted finish.', images: ['3 of front.webp', '3 of side.webp', '3 of top.webp', '3 of top measurement.webp'] },
-      { id: 4, name: 'Golden Filigree Cuff', desc: 'An ornate open cuff with delicate floral-inspired detailing.', images: ['4 of front.webp', '4 of side.webp', '4 of top.webp', '4 of top measurement.webp'] },
-      { id: 5, name: 'Twist Gold Cuff', desc: 'A clean open cuff with a gently twisted silhouette.', images: ['5 of front.webp', '5 of top.webp', '5 of top measurement.webp'] },
-      { id: 6, name: 'Golden Bow Cuff', desc: 'A statement cuff featuring a sculptural bow centerpiece.', images: ['6 of front.webp', '6 of side.webp', '6 of top.webp', '6 of top measurement.webp'] },
-      { id: 7, name: 'Golden Bloom Cuff', desc: 'An elegant open cuff topped with a flower-inspired detail.', images: ['7 of front.webp', '7 of side.webp', '7 of top.webp', '7 of top measurement.webp'] },
+      { id: 1, name: 'Interlock Gold Cuff', insideWidthCm: 5, desc: 'An open gold-tone cuff with a sculptural interlocking detail.', images: ['1 of Front.webp', '1 of side.webp', '1 of Top.webp', '1 of top measurement.webp'] },
+      { id: 2, name: 'Double Heart Cuff', insideWidthCm: 5, desc: 'A delicate gold-tone cuff finished with two open hearts.', images: ['2 of front.webp', '2 of side.webp', '2 of top.webp', '2 of top measurement.webp'] },
+      { id: 3, name: 'Sculpted Gold Cuff', insideWidthCm: 4.5, desc: 'A minimal gold-tone cuff with a softly sculpted finish.', images: ['3 of front.webp', '3 of side.webp', '3 of top.webp', '3 of top measurement.webp'] },
+      { id: 4, name: 'Golden Filigree Cuff', insideWidthCm: 4.5, desc: 'An ornate open cuff with delicate floral-inspired detailing.', images: ['4 of front.webp', '4 of side.webp', '4 of top.webp', '4 of top measurement.webp'] },
+      { id: 5, name: 'Twist Gold Cuff', insideWidthCm: 5, desc: 'A clean open cuff with a gently twisted silhouette.', images: ['5 of front.webp', '5 of top.webp', '5 of top measurement.webp'] },
+      { id: 6, name: 'Golden Bow Cuff', insideWidthCm: 4.5, desc: 'A statement cuff featuring a sculptural bow centerpiece.', images: ['6 of front.webp', '6 of side.webp', '6 of top.webp', '6 of top measurement.webp'] },
+      { id: 7, name: 'Golden Bloom Cuff', insideWidthCm: 4.5, desc: 'An elegant open cuff topped with a flower-inspired detail.', images: ['7 of front.webp', '7 of side.webp', '7 of top.webp', '7 of top measurement.webp'] },
       { id: 8, name: 'Ocean Blue Bead Bracelet', desc: 'A bold bracelet made with glossy blue oval beads.', images: ['8 of front.webp', '8 of side.webp', '8 of top.webp'] },
       { id: 9, name: 'Midnight Black Bead Bracelet', desc: 'A classic bracelet of glossy black beads.', images: ['9 of front.webp', '9 of side.webp', '9 of top.webp'] },
       { id: 10, name: 'Aqua & Silver Bracelet Set', desc: 'A two-piece look pairing aqua beads with a delicate silver-tone bracelet.', images: ['10 of front 1.webp', '10 of front 2.webp', '10 of combo.webp', '10 of side 1.webp', '10 of side 2.webp'] },
@@ -1355,6 +1363,8 @@ html::-webkit-scrollbar {
       index = 0;
       document.getElementById('modalTitle').textContent = p.name;
       document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('cuffSpecs').hidden = p.insideWidthCm == null;
+      document.getElementById('cuffWidth').textContent = p.insideWidthCm == null ? '' : p.insideWidthCm + ' cm';
       document.getElementById('modalIndex').textContent = 'BRACELET ' + String(p.id).padStart(2, '0');
       document.getElementById('orderLink').href =
         'https://wa.me/916363065642?text=' +

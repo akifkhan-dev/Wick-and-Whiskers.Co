@@ -1398,6 +1398,7 @@ html::-webkit-scrollbar {
       modal.setAttribute('aria-hidden', 'true');
       clearTimeout(photoTimer);
       unlockOverlay(modal);
+      if (location.hash === '#interlock-gold-cuff') history.replaceState(history.state, '', location.pathname + location.search + '#bracelets');
     }
 
     /* ========================================================================
@@ -1685,6 +1686,18 @@ html::-webkit-scrollbar {
       bindCursorTargets();
       initMagneticButtons();
       initScrollObservers();
+      
+      function openLinkedCuff() {
+        if (location.hash !== '#interlock-gold-cuff') return;
+        const cuff = products.find(product => product.name === 'Interlock Gold Cuff');
+        if (!cuff) return;
+        const trigger = grid.querySelector('.cardView');
+        trigger?.scrollIntoView({behavior: 'instant', block: 'center'});
+        trigger?.focus({preventScroll: true});
+        openProduct(cuff);
+      }
+      window.addEventListener('hashchange', openLinkedCuff);
+      openLinkedCuff();
 
       scheduleFrame();
 

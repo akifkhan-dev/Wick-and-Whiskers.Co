@@ -421,8 +421,14 @@ html::-webkit-scrollbar {
     }
     #modalImage { touch-action: pan-y pinch-zoom; }
     :focus-visible { outline: 3px solid #28173d; outline-offset: 2px; box-shadow: 0 0 0 5px white; }
+    #floatingWhatsApp, #backTop {
+      position: fixed;
+      bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    }
+    #floatingWhatsApp { left: calc(1rem + env(safe-area-inset-left, 0px)); }
+    #backTop { right: calc(1rem + env(safe-area-inset-right, 0px)); }
     #backTop:not([hidden]) {
-      display: grid; place-items: center; position: fixed; bottom: 1rem; left: 1rem;
+      display: grid; place-items: center;
       width: 44px; height: 44px; border-radius: 50%; z-index: 40;
       color: #432953; background: var(--forest); font-size: 22px;
       box-shadow: 0 4px 18px #25153530;
@@ -1134,7 +1140,8 @@ html::-webkit-scrollbar {
     href="https://wa.me/916363065642"
     target="_blank"
     rel="noopener"
-    class="btn-magnetic fixed inset-x-0 mx-auto w-fit bottom-4 sm:bottom-6 z-40 bg-forest text-plum hover:bg-obsidian hover:text-white pl-5 pr-2.5 py-2.5 text-xs sm:text-sm font-semibold shadow-[0_14px_34px_rgba(32,54,14,0.28)]"
+    id="floatingWhatsApp"
+    class="btn-magnetic z-40 bg-forest text-plum hover:bg-obsidian hover:text-white pl-5 pr-2.5 py-2.5 text-xs sm:text-sm font-semibold shadow-[0_14px_34px_rgba(32,54,14,0.28)]"
     data-magnetic
   >
     <span class="btn-roll-wrap">

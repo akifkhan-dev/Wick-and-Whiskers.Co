@@ -1270,7 +1270,7 @@ html::-webkit-scrollbar {
           </dl>
           <div class="shop-actions">
             <button type="button" id="saveItem" class="shop-pill">♡ Save</button>
-            <button type="button" id="copyProduct" class="shop-pill">Copy link</button>
+            <button type="button" id="shareProduct" class="shop-pill">Share</button>
           </div>
           <div role="status" id="shareNote"></div>
         </div>
@@ -1377,12 +1377,21 @@ html::-webkit-scrollbar {
       refreshSaved();
     };
     saveItem.onclick = () => toggleSaved(current);
-    document.getElementById('copyProduct').onclick = async () => {
+    document.getElementById('shareProduct').onclick = async () => {
       const product = current;
       const url = location.origin + location.pathname + product.slug;
+      shareNote.replaceChildren();
+      if (typeof navigator.share === 'function') {
+        try {
+          await navigator.share({ title: product.name + ' | Wick & Whiskers Co.', url });
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError' || current !== product) return;
+        }
+      }
       try {
         await navigator.clipboard.writeText(url);
-        if (current === product) shareNote.textContent = 'Link copied';
+        if (current === product) shareNote.textContent = 'Sharing unavailable. Product link copied.';
       } catch {
         if (current !== product) return;
         const input = document.createElement('input');

@@ -512,6 +512,15 @@ html::-webkit-scrollbar {
       header nav > a b {font-size:12px;line-height:1.15}
     }
     @media(max-width:379px) {header nav > a > span {display:none}}
+      .cardShare {
+      margin-right:auto; display:grid; place-items:center; width:44px; height:44px;
+      flex:none; border-radius:50%; background:var(--sage); color:var(--obsidian);
+      transition:background-color .2s,transform .2s;
+    }
+    .cardShare:hover, .cardShare:focus-visible { background:var(--honey); transform:translateY(-2px); }
+    .cardFeedback:empty { display:none; }
+    .cardFeedback:not(:empty) { margin-top:10px; color:#503364; font-size:14px; cursor:auto; }
+    .cardFeedback input { width:100%; display:block; border:1px solid currentColor; border-radius:8px; padding:6px; }
   </style>
 </head>
 
@@ -1413,32 +1422,39 @@ html::-webkit-scrollbar {
       refreshSaved();
     };
     saveItem.onclick = () => toggleSaved(current);
-    document.getElementById('shareProduct').onclick = async () => {
-      const product = current;
+    document.getElementById('shareProduct').onclick = () => shareBracelet(current, shareNote);
+    async function shareBracelet(product, feedback) {
+      const stale = () => feedback === shareNote && current !== product;
+      clearTimeout(feedback.resetTimer);
       const url = new URL('bracelet/' + product.slug.slice(1) + '/', location.href).href;
-      shareNote.replaceChildren();
+      feedback.replaceChildren();
       if (typeof navigator.share === 'function') {
         try {
           await navigator.share({ title: product.name + ' | Wick & Whiskers Co.', url });
           return;
         } catch (error) {
-          if (error.name === 'AbortError' || current !== product) return;
+          if (error.name === 'AbortError' || stale()) return;
         }
       }
       try {
         await navigator.clipboard.writeText(url);
-        if (current === product) shareNote.textContent = 'Sharing unavailable. Product link copied.';
+        if (stale()) return;
+        feedback.textContent = 'Product link copied.';
+        if (feedback !== shareNote) {
+          clearTimeout(feedback.resetTimer);
+          feedback.resetTimer = setTimeout(() => feedback.replaceChildren(), 3000);
+        }
       } catch {
-        if (current !== product) return;
+        if (stale()) return;
         const input = document.createElement('input');
         input.readOnly = true;
         input.value = url;
         input.setAttribute('aria-label', 'Product link');
-        shareNote.replaceChildren('Select and copy this link', input);
+        feedback.replaceChildren('Select and copy this link', input);
         input.focus();
         input.select();
       }
-    };
+    }
     function showSuggestions(p) {
       const pairings = [[5,2],[1,6],[5,1],[7,6],[3,1],[7,2],[4,6],[10,9],[8,11],[8,11],[10,9]];
       document.getElementById('related').replaceChildren(...pairings[p.id-1].map(id => {
@@ -1629,6 +1645,12 @@ html::-webkit-scrollbar {
             </div>
 
             <div class="pt-4 border-t hairline flex items-center justify-end gap-3">
+              <button type="button" class="cardShare" aria-label="Share ${p.name}" title="Share">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M8.65 10.6 15.35 6.9M8.65 13.4 15.35 17.1"/>
+                  <circle cx="6" cy="12" r="3"/><circle cx="18" cy="5.5" r="3"/><circle cx="18" cy="18.5" r="3"/>
+                </svg>
+              </button>
               <button
                 type="button"
                 class="cardView inline-flex items-center gap-1.5 bg-sage hover:bg-honey text-obsidian font-mono text-[11px] font-bold uppercase tracking-wider px-4 py-2.5 rounded-full transition-colors min-h-[40px]"
@@ -1636,6 +1658,7 @@ html::-webkit-scrollbar {
                 VIEW DETAILS
               </button>
             </div>
+            <div class="cardFeedback" role="status"></div>
           </div>
         `;
 
@@ -1649,6 +1672,12 @@ html::-webkit-scrollbar {
           toggleSaved(p);
         };
         card.prepend(favourite);
+        const feedback = card.querySelector('.cardFeedback');
+        feedback.onclick = e => e.stopPropagation();
+        card.querySelector('.cardShare').onclick = e => {
+          e.stopPropagation();
+          shareBracelet(p, feedback);
+        };
         const cover = card.querySelector('[data-cursor-view]');
         cover.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {

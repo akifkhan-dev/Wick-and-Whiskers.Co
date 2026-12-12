@@ -490,7 +490,29 @@ html::-webkit-scrollbar {
       header b {background:linear-gradient(110deg,#3f2614 34%,#9f7127 50%,#3f2614 66%);background-size:300% 100%;background-clip:text;color:transparent!important;animation:goldPass 2.8s ease 1}
       @keyframes goldPass {from {background-position:100%} to {background-position:0%}}
     }
-</style>
+    #savedShortcut {
+      position:relative; display:grid; place-items:center; flex:none;
+      width:44px; height:44px; border-radius:50%; background:var(--forest); color:#503364;
+    }
+    #savedShortcut:hover { background:var(--honey); }
+    #savedShortcut.has-items svg { fill:currentColor; }
+    #savedCount:not(:empty) {
+      position:absolute; top:-4px; right:-3px; background:var(--honey); color:#321b38;
+      border-radius:20px; min-width:20px; padding:0 4px; font:700 12px/20px Manrope,sans-serif;
+    }
+    #wishlist {scroll-margin-top:1rem}
+    @media(max-width:1100px) { header small {display:none} }
+    @media(max-width:700px) {
+      header a[target] {display:inline-flex !important; padding:0 12px; font-size:12px}
+      header nav {gap:6px !important}
+      header nav > div:last-child {gap:6px}
+      #open-menu-btn {padding:0 12px;min-width:44px;justify-content:center}
+      header nav > a {padding:4px 8px; gap:4px}
+      header nav > a img {width:38px;height:38px}
+      header nav > a b {font-size:12px;line-height:1.15}
+    }
+    @media(max-width:379px) {header nav > a > span {display:none}}
+  </style>
 </head>
 
 <body class="bg-canvas text-obsidian antialiased selection:bg-honey selection:text-obsidian">
@@ -535,8 +557,11 @@ html::-webkit-scrollbar {
         <a href="#story" class="px-4 py-2 rounded-full text-sm font-medium text-obsidian hover:text-obsidian hover:bg-sage/70 transition-colors">Our story</a>
       </div>
 
-      <!-- Right Controls: Enquire + Menu -->
+      <!-- Wishlist, enquiry and menu -->
       <div class="pointer-events-auto flex items-center gap-2">
+        <button id="savedShortcut" type="button" aria-label="Open wishlist" title="Wishlist" aria-controls="braceletGrid">
+          <span id="savedCount" aria-hidden="true"></span>
+        </button>
         <a
           href="https://wa.me/916363065642"
           target="_blank"
@@ -1342,6 +1367,14 @@ html::-webkit-scrollbar {
     const saveItem = document.getElementById('saveItem');
     const shareNote = document.getElementById('shareNote');
     const heart = '<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M12 21 3.8 13C-2 6 6 0 12 6 18 0 26 6 20.2 13Z"/></svg>';
+    const savedShortcut = document.getElementById('savedShortcut');
+    savedShortcut.insertAdjacentHTML('afterbegin', heart);
+    savedShortcut.onclick = () => {
+      wishlist.setAttribute('aria-pressed', 'true');
+      refreshSaved();
+      wishlist.focus({preventScroll:true});
+      wishlist.scrollIntoView({block:'start', behavior: reducedMotion ? 'instant' : 'smooth'});
+    };
     let saved = new Set();
     try { saved = new Set(JSON.parse(localStorage.getItem(savedKey) || '[]')); } catch {}
     const links = new Map();
@@ -1352,6 +1385,9 @@ html::-webkit-scrollbar {
     function refreshSaved() {
       const filtered = wishlist.getAttribute('aria-pressed') === 'true';
       wishlist.textContent = (filtered ? 'Show all' : '♡ Wishlist') + ' (' + saved.size + ')';
+      savedShortcut.classList.toggle('has-items', saved.size > 0);
+      savedShortcut.setAttribute('aria-label', 'Open wishlist, ' + saved.size + ' saved');
+      document.getElementById('savedCount').textContent = saved.size || '';
       emptyList.hidden = !filtered || saved.size > 0;
       products.forEach((p, i) => {
         const card = grid.children[i];
@@ -1359,7 +1395,7 @@ html::-webkit-scrollbar {
         card.querySelector('.heart').setAttribute('aria-pressed', String(saved.has(p.id)));
       });
       if (current) {
-        saveItem.textContent = saved.has(current.id) ? '♥ Saved' : '♡ Save';
+        saveItem.textContent = saved.has(current.id) ? '♥ In wishlist' : '♡ Save';
         saveItem.setAttribute('aria-pressed', String(saved.has(current.id)));
       }
       scheduleFrame();
@@ -1379,7 +1415,7 @@ html::-webkit-scrollbar {
     saveItem.onclick = () => toggleSaved(current);
     document.getElementById('shareProduct').onclick = async () => {
       const product = current;
-      const url = location.origin + location.pathname + product.slug;
+      const url = new URL('bracelet/' + product.slug.slice(1) + '/', location.href).href;
       shareNote.replaceChildren();
       if (typeof navigator.share === 'function') {
         try {

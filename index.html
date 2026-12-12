@@ -454,7 +454,43 @@ html::-webkit-scrollbar {
     }
 
     #cuffSpecs dt, #cuffSpecs dd { display: inline; }
-  </style>
+      .product-card[hidden] { display:none; }
+    .shop-pill, .heart {
+      background:#f6f5f0; color:#503364; border-radius:40px;
+      font-size:14px; font-weight:700; min-height:44px; padding:0 16px;
+    }
+    .heart {
+      display:grid; place-items:center; padding:0; width:44px;
+      position:absolute; top:12px; right:12px; z-index:12;
+      border:1px solid #50336429;
+    }
+    .heart[aria-pressed=true] svg {fill:currentColor}
+    .shop-pill:hover, .heart:hover {background:var(--honey)}
+    #care, #recommend { margin-top:20px; border-top:1px solid #ffffff55; padding-top:16px; color:white; font-size:14px; }
+    #care summary {cursor:pointer; font-weight:700}
+    #care p {margin-top:8px; line-height:1.6}
+    #related, .shop-actions {display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
+    #related button {flex:1; min-width:90px; font-weight:600; text-align:left; line-height:1.4}
+    #related img {width:100%; aspect-ratio:1.5; object-fit:contain; background:#f6f5f0; border-radius:14px; margin-bottom:6px}
+    #shareNote {color:white; font-size:14px}
+    #shareNote input {display:block; width:100%; padding:8px; color:#352135; border-radius:8px}
+    #quickview-card > div:last-child {min-width:0;scrollbar-width:thin}
+    #thumbs {max-width:100%}
+    #quickview-card > div:first-of-type {min-width:0}
+    @media(min-width:1024px) {
+      #quickview-card > div:last-child {padding-top:64px;max-height:92vh}
+      #quickview-card > div:first-of-type > div:first-child {max-height:calc(92vh - 150px)}
+    }
+    #modalImage {transition:opacity .18s ease,transform .45s ease}
+    @media(prefers-reduced-motion:no-preference) {
+      .heart[aria-pressed=true] svg, #saveItem[aria-pressed=true] { animation:heartbeat .34s ease-out }
+      @keyframes heartbeat {50% {transform:scale(1.18)}}
+      [data-cursor-view]::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#fff7,transparent 65%);transform:translateX(-110%)}
+      [data-cursor-view]:hover::after {transform:translateX(110%);transition:transform 1.1s}
+      header b {background:linear-gradient(110deg,#3f2614 34%,#9f7127 50%,#3f2614 66%);background-size:300% 100%;background-clip:text;color:transparent!important;animation:goldPass 2.8s ease 1}
+      @keyframes goldPass {from {background-position:100%} to {background-position:0%}}
+    }
+</style>
 </head>
 
 <body class="bg-canvas text-obsidian antialiased selection:bg-honey selection:text-obsidian">
@@ -853,9 +889,12 @@ html::-webkit-scrollbar {
             The collection
           </span>
           <span class="font-mono text-xs uppercase tracking-[0.18em] text-white">11 PIECES</span>
+          <button id="wishlist" class="shop-pill" type="button" aria-pressed="false" aria-controls="braceletGrid">♡ Wishlist (0)</button>
         </div>
 
         <!-- 11-Piece Product Grid -->
+        <p hidden id="saveWarning" class="text-white">Your browser can save favourites only for this visit.</p>
+        <p hidden id="emptyList" class="text-white">Your wishlist is empty. Choose Show all and tap a heart to save a bracelet.</p>
         <div id="braceletGrid" class="scroll-mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
       </div>
     </section>
@@ -1229,6 +1268,11 @@ html::-webkit-scrollbar {
             <div><dt class="inline font-semibold">Sizing:</dt> <dd class="inline">Adjustable</dd></div>
             <div><dt class="inline font-semibold">Inside width:</dt> <dd class="inline" id="cuffWidth"></dd></div>
           </dl>
+          <div class="shop-actions">
+            <button type="button" id="saveItem" class="shop-pill">♡ Save</button>
+            <button type="button" id="copyProduct" class="shop-pill">Copy link</button>
+          </div>
+          <div role="status" id="shareNote"></div>
         </div>
 
         <div class="mt-8 pt-6 border-t hairline flex flex-col gap-5">
@@ -1254,6 +1298,14 @@ html::-webkit-scrollbar {
               </svg>
             </span>
           </a>
+          <details id="care">
+            <summary>Jewellery care</summary>
+            <p>Keep away from perfume and harsh chemicals. Take it off before showering or swimming. Wipe gently with a soft cloth and store separately in a dry place.</p>
+          </details>
+          <section id="recommend">
+            <h3 class="text-xl">You may also like</h3>
+            <div id="related"></div>
+          </section>
         </div>
       </div>
     </div>
@@ -1264,17 +1316,17 @@ html::-webkit-scrollbar {
        ======================================================================== -->
   <script>
     const products = [
-      { id: 1, name: 'Interlock Gold Cuff', insideWidthCm: 5, desc: 'An open gold-tone cuff with a sculptural interlocking detail.', images: ['1 of Front.webp', '1 of side.webp', '1 of Top.webp', '1 of top measurement.webp'] },
-      { id: 2, name: 'Double Heart Cuff', insideWidthCm: 5, desc: 'A delicate gold-tone cuff finished with two open hearts.', images: ['2 of front.webp', '2 of side.webp', '2 of top.webp', '2 of top measurement.webp'] },
-      { id: 3, name: 'Sculpted Gold Cuff', insideWidthCm: 4.5, desc: 'A minimal gold-tone cuff with a softly sculpted finish.', images: ['3 of front.webp', '3 of side.webp', '3 of top.webp', '3 of top measurement.webp'] },
-      { id: 4, name: 'Golden Filigree Cuff', insideWidthCm: 4.5, desc: 'An ornate open cuff with delicate floral-inspired detailing.', images: ['4 of front.webp', '4 of side.webp', '4 of top.webp', '4 of top measurement.webp'] },
-      { id: 5, name: 'Twist Gold Cuff', insideWidthCm: 5, desc: 'A clean open cuff with a gently twisted silhouette.', images: ['5 of front.webp', '5 of top.webp', '5 of top measurement.webp'] },
-      { id: 6, name: 'Golden Bow Cuff', insideWidthCm: 4.5, desc: 'A statement cuff featuring a sculptural bow centerpiece.', images: ['6 of front.webp', '6 of side.webp', '6 of top.webp', '6 of top measurement.webp'] },
-      { id: 7, name: 'Golden Bloom Cuff', insideWidthCm: 4.5, desc: 'An elegant open cuff topped with a flower-inspired detail.', images: ['7 of front.webp', '7 of side.webp', '7 of top.webp', '7 of top measurement.webp'] },
-      { id: 8, name: 'Ocean Blue Bead Bracelet', desc: 'A bold bracelet made with glossy blue oval beads.', images: ['8 of front.webp', '8 of side.webp', '8 of top.webp'] },
-      { id: 9, name: 'Midnight Black Bead Bracelet', desc: 'A classic bracelet of glossy black beads.', images: ['9 of front.webp', '9 of side.webp', '9 of top.webp'] },
-      { id: 10, name: 'Aqua & Silver Bracelet Set', desc: 'A two-piece look pairing aqua beads with a delicate silver-tone bracelet.', images: ['10 of front 1.webp', '10 of front 2.webp', '10 of combo.webp', '10 of side 1.webp', '10 of side 2.webp'] },
-      { id: 11, name: 'Meadow Floral Bead Bracelet', desc: 'A playful beaded bracelet with yellow and green floral accents.', images: ['11 of front.webp', '11 of side.webp', '11 of top.webp'] }
+      { id: 1, name: 'Interlock Gold Cuff', insideWidthCm: 5, desc: 'An open gold-tone cuff with a sculptural interlocking detail.', images: ['1 of Front.webp', '1 of side.webp', '1 of Top.webp', '1 of top measurement.webp', '1 of wrist.webp'] },
+      { id: 2, name: 'Double Heart Cuff', insideWidthCm: 5, desc: 'A delicate gold-tone cuff finished with two open hearts.', images: ['2 of front.webp', '2 of side.webp', '2 of top.webp', '2 of top measurement.webp', '2 of wrist.webp'] },
+      { id: 3, name: 'Sculpted Gold Cuff', insideWidthCm: 4.5, desc: 'A minimal gold-tone cuff with a softly sculpted finish.', images: ['3 of front.webp', '3 of side.webp', '3 of top.webp', '3 of top measurement.webp', '3 of wrist.webp'] },
+      { id: 4, name: 'Golden Filigree Cuff', insideWidthCm: 4.5, desc: 'An ornate open cuff with delicate floral-inspired detailing.', images: ['4 of front.webp', '4 of side.webp', '4 of top.webp', '4 of top measurement.webp', '4 of wrist.webp'] },
+      { id: 5, name: 'Twist Gold Cuff', insideWidthCm: 5, desc: 'A clean open cuff with a gently twisted silhouette.', images: ['5 of front.webp', '5 of top.webp', '5 of top measurement.webp', '5 of wrist.webp'] },
+      { id: 6, name: 'Golden Bow Cuff', insideWidthCm: 4.5, desc: 'A statement cuff featuring a sculptural bow centerpiece.', images: ['6 of front.webp', '6 of side.webp', '6 of top.webp', '6 of top measurement.webp', '6 of wrist.webp'] },
+      { id: 7, name: 'Golden Bloom Cuff', insideWidthCm: 4.5, desc: 'An elegant open cuff topped with a flower-inspired detail.', images: ['7 of front.webp', '7 of side.webp', '7 of top.webp', '7 of top measurement.webp', '7 of wrist.webp'] },
+      { id: 8, name: 'Ocean Blue Bead Bracelet', desc: 'A bold bracelet made with glossy blue oval beads.', images: ['8 of front.webp', '8 of side.webp', '8 of top.webp', '8 of wrist.webp'] },
+      { id: 9, name: 'Midnight Black Bead Bracelet', desc: 'A classic bracelet of glossy black beads.', images: ['9 of front.webp', '9 of side.webp', '9 of top.webp', '9 of wrist.webp'] },
+      { id: 10, name: 'Aqua & Silver Bracelet Set', desc: 'A two-piece look pairing aqua beads with a delicate silver-tone bracelet.', images: ['10 of front 1.webp', '10 of front 2.webp', '10 of combo.webp', '10 of side 1.webp', '10 of side 2.webp', '10 of wrist.webp'] },
+      { id: 11, name: 'Meadow Floral Bead Bracelet', desc: 'A playful beaded bracelet with yellow and green floral accents.', images: ['11 of front.webp', '11 of side.webp', '11 of top.webp', '11 of wrist.webp'] }
     ];
 
     const src = (n) => './Images/' + encodeURIComponent(n);
@@ -1283,6 +1335,79 @@ html::-webkit-scrollbar {
     const mainImage = document.getElementById('modalImage');
     const thumbs = document.getElementById('thumbs');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const savedKey = 'wick-wishlist-v1';
+    const wishlist = document.getElementById('wishlist');
+    const emptyList = document.getElementById('emptyList');
+    const saveItem = document.getElementById('saveItem');
+    const shareNote = document.getElementById('shareNote');
+    const heart = '<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M12 21 3.8 13C-2 6 6 0 12 6 18 0 26 6 20.2 13Z"/></svg>';
+    let saved = new Set();
+    try { saved = new Set(JSON.parse(localStorage.getItem(savedKey) || '[]')); } catch {}
+    const links = new Map();
+    for (const p of products) {
+      p.slug = '#' + p.name.toLowerCase().replace('&', 'and').replace(/ +/g, '-');
+      links.set(p.slug, p);
+    }
+    function refreshSaved() {
+      const filtered = wishlist.getAttribute('aria-pressed') === 'true';
+      wishlist.textContent = (filtered ? 'Show all' : '♡ Wishlist') + ' (' + saved.size + ')';
+      emptyList.hidden = !filtered || saved.size > 0;
+      products.forEach((p, i) => {
+        const card = grid.children[i];
+        card.hidden = filtered && !saved.has(p.id);
+        card.querySelector('.heart').setAttribute('aria-pressed', String(saved.has(p.id)));
+      });
+      if (current) {
+        saveItem.textContent = saved.has(current.id) ? '♥ Saved' : '♡ Save';
+        saveItem.setAttribute('aria-pressed', String(saved.has(current.id)));
+      }
+      scheduleFrame();
+    }
+    function toggleSaved(p) {
+      if (saved.has(p.id)) saved.delete(p.id);
+      else saved.add(p.id);
+      try { localStorage.setItem(savedKey, JSON.stringify([...saved])); }
+      catch { document.getElementById('saveWarning').hidden = false; }
+      refreshSaved();
+      if (!activeOverlay && grid.contains(document.activeElement) && document.activeElement.closest('article').hidden) wishlist.focus();
+    }
+    wishlist.onclick = () => {
+      wishlist.setAttribute('aria-pressed', String(wishlist.getAttribute('aria-pressed') !== 'true'));
+      refreshSaved();
+    };
+    saveItem.onclick = () => toggleSaved(current);
+    document.getElementById('copyProduct').onclick = async () => {
+      const product = current;
+      const url = location.origin + location.pathname + product.slug;
+      try {
+        await navigator.clipboard.writeText(url);
+        if (current === product) shareNote.textContent = 'Link copied';
+      } catch {
+        if (current !== product) return;
+        const input = document.createElement('input');
+        input.readOnly = true;
+        input.value = url;
+        input.setAttribute('aria-label', 'Product link');
+        shareNote.replaceChildren('Select and copy this link', input);
+        input.focus();
+        input.select();
+      }
+    };
+    function showSuggestions(p) {
+      const pairings = [[5,2],[1,6],[5,1],[7,6],[3,1],[7,2],[4,6],[10,9],[8,11],[8,11],[10,9]];
+      document.getElementById('related').replaceChildren(...pairings[p.id-1].map(id => {
+        const other = products.find(item => item.id === id);
+        const button = document.createElement('button');
+        button.type = 'button';
+        const img = new Image();
+        img.src = src(other.images[0]);
+        img.alt = '';
+        button.append(img, other.name);
+        button.onclick = () => openProduct(other);
+        return button;
+      }));
+    }
 
     let current = null;
     let index = 0;
@@ -1315,7 +1440,7 @@ html::-webkit-scrollbar {
 
     document.addEventListener('keydown', e => {
       if (!activeOverlay || e.key !== 'Tab') return;
-      const items = [...activeOverlay.querySelectorAll('a[href], button, [tabindex="0"]')]
+      const items = [...activeOverlay.querySelectorAll('a[href], button, summary, input, [tabindex="0"]')]
         .filter(item => item.getClientRects().length && !item.disabled);
       const edge = e.shiftKey ? items[0] : items.at(-1);
       if (document.activeElement === edge) {
@@ -1342,8 +1467,11 @@ html::-webkit-scrollbar {
           b.classList.toggle('opacity-100', active);
           b.classList.toggle('opacity-60', !active);
         });
+        const onWrist = name.endsWith(' of wrist.webp');
+        if (onWrist) mainImage.alt = current.name + ' on wrist, AI-generated styling preview';
+        thumbs.scrollLeft = Math.max(0, index * 74 - thumbs.clientWidth + 68);
         document.getElementById('modalCount').textContent =
-          'PHOTO ' + String(index + 1).padStart(2, '0') + ' / ' + String(current.images.length).padStart(2, '0');
+          'PHOTO ' + String(index + 1).padStart(2, '0') + ' / ' + String(current.images.length).padStart(2, '0') + (onWrist ? ' · AI styling preview' : '');
         requestAnimationFrame(() => {
           mainImage.style.opacity = '1';
         });
@@ -1359,7 +1487,13 @@ html::-webkit-scrollbar {
     }
 
     function openProduct(p) {
+      const switching = activeOverlay === modal;
       current = p;
+      if (location.hash !== p.slug) history.replaceState(history.state, '', p.slug);
+      shareNote.replaceChildren();
+      document.getElementById('care').open = false;
+      showSuggestions(p);
+      refreshSaved();
       index = 0;
       document.getElementById('modalTitle').textContent = p.name;
       document.getElementById('modalDesc').textContent = p.desc;
@@ -1389,7 +1523,11 @@ html::-webkit-scrollbar {
       setPhoto(0, true);
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
-      lockOverlay(modal, document.getElementById('close'));
+      const closeButton = document.getElementById('close');
+      if (switching) closeButton.focus({preventScroll:true});
+      else lockOverlay(modal, closeButton);
+      modal.scrollTop = 0;
+      document.getElementById('quickview-card').lastElementChild.scrollTop = 0;
       hideCustomCursor();
     }
 
@@ -1397,8 +1535,9 @@ html::-webkit-scrollbar {
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
       clearTimeout(photoTimer);
+      if (activeOverlay === modal && opener?.closest('article')?.hidden) opener = wishlist;
       unlockOverlay(modal);
-      if (location.hash === '#interlock-gold-cuff') history.replaceState(history.state, '', location.pathname + location.search + '#bracelets');
+      if (links.has(location.hash)) history.replaceState(history.state, '', location.pathname + location.search + '#bracelets');
     }
 
     /* ========================================================================
@@ -1455,6 +1594,16 @@ html::-webkit-scrollbar {
           </div>
         `;
 
+        const favourite = document.createElement('button');
+        favourite.type = 'button';
+        favourite.className = 'heart';
+        favourite.setAttribute('aria-label', 'Save ' + p.name + ' to wishlist');
+        favourite.innerHTML = heart;
+        favourite.onclick = e => {
+          e.stopPropagation();
+          toggleSaved(p);
+        };
+        card.prepend(favourite);
         const cover = card.querySelector('[data-cursor-view]');
         cover.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -1687,17 +1836,22 @@ html::-webkit-scrollbar {
       initMagneticButtons();
       initScrollObservers();
       
-      function openLinkedCuff() {
-        if (location.hash !== '#interlock-gold-cuff') return;
-        const cuff = products.find(product => product.name === 'Interlock Gold Cuff');
-        if (!cuff) return;
-        const trigger = grid.querySelector('.cardView');
-        trigger?.scrollIntoView({behavior: 'instant', block: 'center'});
-        trigger?.focus({preventScroll: true});
-        openProduct(cuff);
+      refreshSaved();
+      function openLinkedProduct() {
+        const product = links.get(location.hash);
+        if (!product) {
+          if (activeOverlay === modal) closeProduct();
+          return;
+        }
+        if (activeOverlay === menuOverlay) setMenuOpen(false);
+        const card = grid.children[products.indexOf(product)];
+        if (card.hidden) wishlist.click();
+        if (activeOverlay !== modal) {
+          card.scrollIntoView({behavior:'instant',block:'center'});
+          card.querySelector('.cardView').focus({preventScroll:true});
+        }
+        openProduct(product);
       }
-      window.addEventListener('hashchange', openLinkedCuff);
-      openLinkedCuff();
 
       scheduleFrame();
 
@@ -1715,6 +1869,8 @@ html::-webkit-scrollbar {
         else unlockOverlay(menuOverlay);
       }
 
+      window.addEventListener('hashchange', openLinkedProduct);
+      openLinkedProduct();
       openMenuBtn?.addEventListener('click', () => setMenuOpen(true));
       closeMenuBtn?.addEventListener('click', () => setMenuOpen(false));
       document.querySelectorAll('.menu-nav-link').forEach((link) => {
